@@ -36,6 +36,9 @@
                                       now (runs by itself, once, after an upgrade)
     te repos merge KEY [INTO]         merge the state directory KEY into INTO (default: this
                                       repository's), for state whose checkouts are gone
+    te cost [--days N] [--top N]      Claude Code: what this repository's sessions cost in the
+                                      last N days (7), by subagent, by skill, and its N (10)
+                                      most expensive prompts
     te doctor                         check the installation
     te --host copilot probe           real Copilot sessions in a throwaway repository: does a
                                       learned fact change what the model does, and what does the
@@ -55,8 +58,8 @@ import sys
 import time
 
 from .. import loopguard
-from . import (accounting, denylist, fold, history, hosts, paths, repomap, repos, sidecall,
-               toolcheck)
+from . import (accounting, costs, denylist, fold, history, hosts, paths, repomap, repos,
+               sidecall, toolcheck)
 from .config import canonical, unset_config, write_config
 from .context import LiveContext
 from .paths import state_root
@@ -882,6 +885,28 @@ def cmd_probe(args):
     return probe.run(sessions=args.sessions, model=args.model, keep=args.keep)
 
 
+def cmd_cost(args):
+    ctx = _ctx(args)
+    if ctx.host.name != "claude":
+        print(f"the cost breakdown reads Claude Code's session logs; it is not available on "
+              f"{ctx.host.name}")
+        return 1
+    out = costs.breakdown(ctx, days=args.days, top=args.top)
+    if args.json:
+        print(json.dumps(out, indent=2))
+        return 0
+    title = f"TokenEconomizer cost -- {ctx.repo.label} ({ctx.host.name}), last {args.days} days"
+    print("\n".join(costs.render(out, title)))
+    return 0
+
+
+def _at_least_one(text):
+    n = int(text)
+    if n < 1:
+        raise argparse.ArgumentTypeError(f"must be 1 or more, not {n}")
+    return n
+
+
 def cmd_doctor(args):
     ok = sys.version_info >= (3, 10)
     print(f"python      {sys.version.split()[0]} {'ok' if ok else '(needs >= 3.10)'}")
@@ -1039,6 +1064,12 @@ def build_parser():
     p.add_argument("--job", required=True)
     p.set_defaults(fn=cmd_judge)
     add("doctor").set_defaults(fn=cmd_doctor)
+    p = add("cost")
+    p.add_argument("--days", type=_at_least_one, default=7)
+    p.add_argument("--top", type=_at_least_one, default=10,
+                   help="how many of the most expensive prompts to list")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=cmd_cost)
     p = add("repos")
     p.add_argument("action", nargs="?", default="list", choices=("list", "migrate", "merge"))
     p.add_argument("keys", nargs="*")

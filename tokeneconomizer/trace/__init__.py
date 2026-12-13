@@ -23,6 +23,7 @@ from .claude import (claude_calls, claude_deferred_tools, claude_history_logs,
                      claude_prompt_count, claude_prompt_turns, claude_safe_session_id,
                      claude_session_usage, claude_subagent_files, claude_tool_usage,
                      claude_turn_answered, claude_turn_interrupted)
+from .claude_requests import claude_session_requests
 from .codex import (codex_capability_trace, codex_exec_calls, codex_prompt_count,
                     codex_rollout_to_exec, codex_session_meta, codex_session_usage,
                     rollout_item_to_exec)
@@ -54,8 +55,8 @@ __all__ = [
     "parse_tool_names_copilot",
     "claude_calls", "claude_deferred_tools", "claude_history_logs", "claude_log_head",
     "claude_project_folder", "claude_projects_dir", "claude_prompt_count", "claude_prompt_turns",
-    "claude_safe_session_id", "claude_session_usage", "claude_subagent_files",
-    "claude_tool_usage", "claude_turn_answered", "claude_turn_interrupted",
+    "claude_safe_session_id", "claude_session_requests", "claude_session_usage",
+    "claude_subagent_files", "claude_tool_usage", "claude_turn_answered", "claude_turn_interrupted",
     "codex_capability_trace", "codex_exec_calls", "codex_prompt_count", "codex_rollout_to_exec",
     "codex_session_meta", "codex_session_usage", "rollout_item_to_exec",
     "copilot_event_calls", "copilot_mcp_servers", "copilot_prompt_count", "copilot_session_meta",

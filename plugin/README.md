@@ -790,6 +790,7 @@ repository is not used by Codex there), while settings are shared by every agent
 | `repos` | every repository it keeps state for: how it was identified, its sessions per agent, the checkouts seen |
 | `repos migrate` | file state an earlier version recorded under the repository it belongs to (runs by itself, once, after an upgrade) |
 | `repos merge KEY [INTO]` | merge one repository's state into another's (default: this one), for state whose checkouts are gone |
+| `cost [--days N] [--top N]` | Claude Code: what this repository's requests in the last N days (7) cost, in effective tokens, by subagent and by skill, and the N (10) most expensive prompts |
 | `doctor` | check Python, the state directory, the agents found, how this directory was identified, and the error log |
 
 How to run them:
@@ -806,7 +807,7 @@ How to run them:
 | Antigravity CLI | none (run from a terminal) | `~/.tokeneconomizer/bin/te --host antigravity <command>` (on Windows: `<plugin>\scripts\te.cmd --host antigravity <command>`, in the repository) |
 | Factory Droid | `/tokeneconomizer-<command>` | `~/.tokeneconomizer/bin/te --host droid <command>` |
 
-`doctor`, `history`, `repomap` and `microskills forget`/`unforget` run from a terminal (or as `/te …` on
+`doctor`, `history`, `repomap`, `cost` and `microskills forget`/`unforget` run from a terminal (or as `/te …` on
 Pi); there is no slash command or Codex skill for them. Quote a fact id that holds spaces or shell
 characters: `te microskills forget 'form_repair:run_tests:pytest -q'`.
 

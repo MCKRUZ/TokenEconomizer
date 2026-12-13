@@ -10,6 +10,7 @@ session as an ordered list of `(tool_name, args, result_text, success)` calls th
 | `catalog.py` | the tool list a session loaded, from whichever source the agent publishes |
 | `antigravity.py` | Antigravity CLI (`agy`) transcripts: results paired with their calls, read whole by the fold and a few steps at a time by the hook; usage |
 | `claude.py` | Claude Code transcripts: calls with the shell's directory, usage by message id, subagents, deferred tools |
+| `claude_requests.py` | each request of a Claude Code session, charged to its prompt, skill and agent (`te cost`) |
 | `codex.py` | `codex exec --json` streams; a session's rollout file, converted to that stream; usage |
 | `copilot.py` | Copilot CLI event logs: calls, usage, prompt-turns, MCP servers |
 | `cursor.py` | Cursor Agent hook events, normalized to a Claude-shaped trajectory; usage is unavailable |

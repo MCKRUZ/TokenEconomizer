@@ -682,7 +682,7 @@ def test_pi_completes_te_as_its_parser_declares_it():
     (sub,) = [a for a in build_parser()._actions if isinstance(a, argparse._SubParsersAction)]
     expected, seen = {}, set()
     for name, p in sub.choices.items():          # a name first, then its aliases
-        if id(p) in seen or name in ("fold", "judge", "probe"):
+        if id(p) in seen or name in ("fold", "judge", "probe", "cost"):
             seen.add(id(p))
             continue
         seen.add(id(p))

@@ -152,7 +152,8 @@ export function carriedSection(entries: any[]): string {
 
 /** What `/te` completes: each `te` subcommand a Pi user runs, with its actions and options, as
  * `build_parser()` declares them (a test holds the two together). Not `fold` and `judge`, which
- * the plugin starts itself, nor `probe`, which runs on Copilot only. */
+ * the plugin starts itself, nor `probe`, which runs on Copilot only, or `cost`, which reads
+ * Claude Code's logs only. */
 export const TE_COMMANDS: Record<string, { actions: string[]; flags: string[] }> = {
   status: { actions: [], flags: ["--json", "--explain"] },
   microskills: { actions: ["show", "forget", "unforget"], flags: [] },
